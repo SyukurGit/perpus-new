@@ -75,6 +75,15 @@ class AdminProfileLookupTest extends TestCase
                     'telepon' => '08123456789',
                     'alamat' => null,
                 ],
+                'relation' => [
+                    'keluarga' => [[
+                        'nama' => 'ORANG TUA MAHASISWA',
+                        'status_keluarga' => 'Ayah',
+                        'tanggal_lahir' => '1977-01-02',
+                        'pekerjaan' => 'Wiraswasta',
+                        'penghasilan' => '2.000.000 - 5.000.000',
+                    ]],
+                ],
             ],
             'relationships' => [
                 ['invoice' => 'https://sevima.test/siakadcloud/v1/mahasiswa/220705058/invoice'],
@@ -96,10 +105,16 @@ class AdminProfileLookupTest extends TestCase
             ->get(route('admin.profile.show', ['nim' => '220705058']))
             ->assertOk()
             ->assertSee('MUHAMMAD SYUKUR')
+            ->assertSee('Informasi Akademik')
+            ->assertSee('Data Keluarga')
+            ->assertSee('ORANG TUA MAHASISWA')
+            ->assertSee('Ayah')
+            ->assertSee('Relasi Sevima')
+            ->assertSee('Data Tambahan dari Sevima')
             ->assertSee('attributes.field_baru_dari_sevima')
             ->assertSee('attributes.kontak.telepon')
-            ->assertSee('relationships.0.invoice')
-            ->assertSee('Raw JSON response');
+            ->assertSee('Data teknis lengkap')
+            ->assertSee('Raw JSON response asli');
 
         Http::assertSent(function ($request) {
             return $request->url() === 'https://sevima.test/siakadcloud/v1/mahasiswa/220705058'
