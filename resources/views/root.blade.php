@@ -251,28 +251,15 @@
                                 @endif
 
                              @if(!isset($loanStatus))
-                                    @if($hasSurat)
-                                        <div class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 sm:mt-5 sm:rounded-2xl sm:p-5">
-                                            <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-700 sm:text-xs">Surat Tersedia</p>
-                                            <h3 class="mt-1 text-base font-semibold text-emerald-950 sm:mt-2 sm:text-lg">Surat Bebas Pustaka siap dicetak.</h3>
-                                            <p class="mt-1 text-xs text-emerald-800 sm:text-sm">Download dan cetak surat Anda langsung dari sini.</p>
-                                             <!--<a href="{{ \Illuminate\Support\Facades\URL::temporarySignedRoute('public.surat.download', now()->addMinutes(30), ['id' => $surat->id]) }}" target="_blank" rel="noopener"
-                                                class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-900/20 transition hover:bg-emerald-700 sm:mt-4 sm:w-auto sm:rounded-2xl sm:px-5">
-                                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                                                Cetak Surat (PDF)
-                                            </a> -->
-                                        </div>
-                                     @else
-                                         <form id="fineCheckForm" action="{{ route('public.fine.check') }}" method="POST" class="mt-4 sm:mt-5">
-                                            @csrf
-                                            <input type="hidden" name="nim" value="{{ data_get($mahasiswa, 'nim') }}">
-                                            <button id="fineCheckButton" type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-900/20 transition hover:bg-emerald-700 sm:rounded-2xl sm:px-5">
-                                                <span id="fineCheckSpinner" class="hidden h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"></span>
-                                                <span id="fineCheckText">Cek Status Denda & Cetak Surat</span>
-                                            </button>
-                                        </form>
-                                    @endif
-                                @endif
+                                 <form id="fineCheckForm" action="{{ route('public.fine.check') }}" method="POST" class="mt-4 sm:mt-5">
+                                    @csrf
+                                    <input type="hidden" name="nim" value="{{ data_get($mahasiswa, 'nim') }}">
+                                    <button id="fineCheckButton" type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-900/20 transition hover:bg-emerald-700 sm:rounded-2xl sm:px-5">
+                                        <span id="fineCheckSpinner" class="hidden h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"></span>
+                                        <span id="fineCheckText">Cek Status Denda & Cetak Surat</span>
+                                    </button>
+                                </form>
+                            @endif
                              </div> 
 
                              @if($hasLoanUpdateFailedPayment)
