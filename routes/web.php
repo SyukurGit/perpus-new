@@ -57,6 +57,13 @@ Route::middleware(['auth', 'admin.role:superadmin,admin'])->prefix('admin')->gro
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard.index');
 
+    // Profil mahasiswa Sevima (akses langsung, tanpa menu sidebar).
+    Route::get('/profile/cek', [App\Http\Controllers\Admin\ProfileController::class, 'check'])->name('admin.profile.check');
+    Route::post('/profile/cek', [App\Http\Controllers\Admin\ProfileController::class, 'lookup'])->name('admin.profile.lookup');
+    Route::get('/profile/{nim}', [App\Http\Controllers\Admin\ProfileController::class, 'show'])
+        ->where('nim', '[A-Za-z0-9]+')
+        ->name('admin.profile.show');
+
     // Daftar Pinjam / Denda 
     Route::get('/daftar-denda', [DaftarPinjamController::class, 'index'])->name('admin.daftar_denda.index');
     Route::get('/daftar-denda-detail/{loan_id}', [DaftarPinjamController::class, 'show'])->name('admin.daftar_denda.detail');
