@@ -110,9 +110,31 @@
                     </div>
                 @endif
 
-                <div class="border-t border-slate-200 bg-slate-50 px-5 py-4 text-center text-xs leading-5 text-slate-500 sm:px-8">
-                    &copy; {{ date('Y') }} UPT. Perpustakaan UIN Ar-Raniry. Halaman ini hanya untuk verifikasi keaslian dokumen.
-                </div>
+                <footer class="border-t border-slate-200 bg-slate-50 px-5 py-4 sm:px-8">
+                    <div class="flex flex-col items-center gap-3 text-center text-xs leading-5 text-slate-500 sm:flex-row sm:justify-between sm:text-left">
+                        <div>
+                            <p class="font-medium text-slate-600">&copy; {{ date('Y') }} UPT. Perpustakaan UIN Ar-Raniry</p>
+                            <p class="mt-0.5 text-[11px] text-slate-400">Halaman ini hanya untuk verifikasi keaslian dokumen.</p>
+                        </div>
+
+                        <p class="inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] text-slate-400">
+                            <span>Developed by</span>
+                            <a
+                                href="https://syukur.dev"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                referrerpolicy="no-referrer"
+                                aria-label="Kunjungi syukur.dev, dibuka di tab baru"
+                                class="inline-flex items-center gap-1 font-semibold text-emerald-700 transition hover:text-emerald-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                            >
+                                syukur.dev
+                                <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 6H18m0 0v4.5M18 6l-7.5 7.5M10 7.5H6.75A2.25 2.25 0 0 0 4.5 9.75v7.5a2.25 2.25 0 0 0 2.25 2.25h7.5a2.25 2.25 0 0 0 2.25-2.25V14" />
+                                </svg>
+                            </a>
+                        </p>
+                    </div>
+                </footer>
             </section>
         </main>
     </div>

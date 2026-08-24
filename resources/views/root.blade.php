@@ -458,13 +458,29 @@
                 </section>
             </section>
 
-            <footer class="mt-auto border-t border-white/10 py-4 text-[11px] text-slate-300/70 sm:text-xs">
-                <div class="flex flex-col gap-2 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
-                    <p>&copy; {{ date('Y') }} Perpustakaan UIN Ar-Raniry</p>
+            <footer class="mt-auto border-t border-white/10 py-5 text-[11px] leading-5 text-slate-300/70 sm:text-xs">
+                <div class="flex flex-col items-center gap-3 text-center sm:flex-row sm:justify-between sm:text-left">
+                    <div>
+                        <p class="font-medium text-slate-200/85">&copy; {{ date('Y') }} Perpustakaan UIN Ar-Raniry</p>
+                        <p class="mt-0.5 text-[10px] text-slate-400/70 sm:text-[11px]">Layanan cek denda dan Surat Bebas Pustaka.</p>
+                    </div>
 
-                    <a href="#" class="font-medium text-slate-200/80 transition hover:text-emerald-200">
-                        Developer Credit
-                    </a>
+                    <p class="inline-flex items-center gap-1.5 whitespace-nowrap text-[10px] text-slate-400/80 sm:text-[11px]">
+                        <span>Developed by</span>
+                        <a
+                            href="https://syukur.dev"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            referrerpolicy="no-referrer"
+                            aria-label="Kunjungi syukur.dev, dibuka di tab baru"
+                            class="inline-flex items-center gap-1 rounded-sm font-semibold text-emerald-300 transition hover:text-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                        >
+                            syukur.dev
+                            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 6H18m0 0v4.5M18 6l-7.5 7.5M10 7.5H6.75A2.25 2.25 0 0 0 4.5 9.75v7.5a2.25 2.25 0 0 0 2.25 2.25h7.5a2.25 2.25 0 0 0 2.25-2.25V14" />
+                            </svg>
+                        </a>
+                    </p>
                 </div>
             </footer>
         </main>
